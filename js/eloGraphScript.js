@@ -61,6 +61,7 @@ const divisions = ["IV", "III", "II", "I"];
 let currentVersion = '';
 let isScrolling = false;
 let matches = [];
+let parts = {};
 let lps = [];
 let sessions = [];
 let userDatasets = [];
@@ -283,7 +284,8 @@ const init = () => {
 const fetchMatchesAndLps = () => {
   init();
   getApexTiers();
-  getMatches(currentSort.type);
+  getMatches(currentSort.type, 1);
+  getMatches(currentSort.type, 2);
   getLps(currentSort.type);
 };
 
@@ -296,12 +298,35 @@ const openOPGG = (url) => {
   return false;
 };
 
-const getMatches = async(season) => {
-  const response = await fetch('https://api.sardflix.com/matches?season=' + season);
+const getMatches = async(season, part) => {
+  const response = await fetch(`https://api.sardflix.com/matches?season=${season}&part=${part}`);
   if(response.status !== 200) {
     document.getElementById('container').innerHTML = 'Error';
   } else {
-    matches = await response.json();
+    parts[part] = await response.json();
+    parts[part] = parts[part].map(m => {
+      return {
+        match_id: m.id,
+        name: m.n,
+        version: m.v,
+        version_sortable: m.vs,
+        start_timestamp: m.st,
+        end_timestamp: m.et,
+        duration: m.du,
+        is_victory: m.iv,
+        is_ff: m.iff,
+        champion: m.c,
+        champion_id: m.cid,
+        position: m.p,
+        kills: m.k,
+        deaths: m.d,
+        assists: m.a,
+        golds: m.g,
+        damage: m.dmg,
+        cs: m.cs,
+        vision: m.vi,
+      };
+    });
     start(season);
   }
 };
@@ -324,7 +349,9 @@ const getLps = async(season) => {
 };
 
 const start = async(season) => {
-  if(isApexReady && matches.length > 0 && lps.length > 0) {
+  if(isApexReady && parts['1']?.length > 0 && parts['2']?.length > 0 && lps.length > 0) {
+    matches = parts['1'].concat(parts['2']);
+    parts = null;
     const isOldSeason = ['s14-2', 's14-1', 's13-2', 's13-1', 's12', 's11', 's10', 's9', 's8'].includes(season);
     allData = formatData1(isOldSeason);
     userDatasets = formatData2(allData);
