@@ -437,7 +437,7 @@ const initCards = (allData, champInfo, versions) => {
         <img class="align-middle inline max-w-none" src="assets/${d.tier.toLowerCase()}.svg"/>
         <span class="align-middle ${textColorsForRetardedTailwind[d.tier.toLowerCase()]}">${d.division}&ensp;${d.lp}</span>
         <span class="align-text-bottom ${textColorsForRetardedTailwind[d.tier.toLowerCase()]} text-[10px] ml-[-2px]">LP</span>
-        <span class="align-middle ${textColorsForRetardedTailwind[d.tier.toLowerCase()]} text-[12px]">${lpDiff}</span>
+        <span class="align-middle ${textColorsForRetardedTailwind[d.tier.toLowerCase()]} text-[12px] whitespace-nowrap">${lpDiff}</span>
       `;
     } else {
       lp = `
@@ -490,7 +490,7 @@ const initCards = (allData, champInfo, versions) => {
           </div>
         </div>
         <div class="flex flex-col justify-center items-end grow mr-[10px]">
-          <div class="pt-[4px] inline">${lp}</div>
+          <div class="pt-[4px] inline whitespace-nowrap">${lp}</div>
           <div class="opacity-60">${cs}</div>
         </div>
         <div class="flex justify-end items-center">
