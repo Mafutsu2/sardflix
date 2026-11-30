@@ -25,7 +25,7 @@ const getCode = () => {
 };
 
 const connect = async() => {
-  const url = 'https://api.sardflix.com/auth?code=' + code;
+  const url = 'https://ejtxplatna.execute-api.us-east-2.amazonaws.com/prod/auth?code=' + code;
   const response = await fetch(url);
   const json = await response.json();
   if(json.token) {

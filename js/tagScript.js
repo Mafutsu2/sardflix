@@ -66,7 +66,7 @@ const onSearchAuthorTag = async (e) => {
   }
   typingTimer = setTimeout(async () => {
     const search = '?search=' + escape(e.target.value);
-    const url = 'https://api.sardflix.com/users' + search;
+    const url = 'https://ejtxplatna.execute-api.us-east-2.amazonaws.com/prod/users' + search;
     const response = await fetch(url);
     const json = await response.json();
     

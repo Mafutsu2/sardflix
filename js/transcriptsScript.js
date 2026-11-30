@@ -14,7 +14,7 @@ const getTranscripts = async() => {
   let pageParams = '';
   if(page)
     page.forEach(p => pageParams += '&page=' + p);
-  const url = 'https://api.sardflix.com/transcripts?wow=ok' + search + pageParams + startDate + endDate + sortAsc;
+  const url = 'https://ejtxplatna.execute-api.us-east-2.amazonaws.com/prod/transcripts?wow=ok' + search + pageParams + startDate + endDate + sortAsc;
   const response = await fetch(url);
   const json = await response.json();
   return json;

@@ -197,7 +197,7 @@ const setTicksStep = (max) => {
 
 const getApexTiers = async() => {
   let thresholds = {gm: 250, chall: 500};
-  const response = await fetch('https://api.sardflix.com/thresholds');
+  const response = await fetch('https://ejtxplatna.execute-api.us-east-2.amazonaws.com/prod/thresholds');
   if(response.status === 200) {
     const responseThresholds = await response.json();
     region = responseThresholds.apexThresholds.current;
@@ -299,7 +299,7 @@ const openOPGG = (url) => {
 };
 
 const getMatches = async(season, part) => {
-  const response = await fetch(`https://api.sardflix.com/matches?season=${season}&part=${part}`);
+  const response = await fetch(`https://ejtxplatna.execute-api.us-east-2.amazonaws.com/prod/matches?season=${season}&part=${part}`);
   if(response.status !== 200) {
     document.getElementById('container').innerHTML = 'Error';
   } else {
@@ -332,7 +332,7 @@ const getMatches = async(season, part) => {
 };
 
 const getLps = async(season) => {
-  const response = await fetch('https://api.sardflix.com/lps?season=' + season);
+  const response = await fetch('https://ejtxplatna.execute-api.us-east-2.amazonaws.com/prod/lps?season=' + season);
   if(response.status !== 200) {
     document.getElementById('container').innerHTML = 'Error';
   } else {
