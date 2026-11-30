@@ -141,7 +141,7 @@ const connect = async() => {
   const token = localStorage.getItem('sardflix-token');
   if(session !== 'true') {
     if(token !== null && token !== '') {
-      const url = 'https://api.sardflix.com/auth?token=' + token;
+      const url = 'https://ejtxplatna.execute-api.us-east-2.amazonaws.com/prod/auth?token=' + token;
       const response = await fetch(url);
       const json = await response.json();
       if(json.token)
@@ -181,7 +181,7 @@ const changeAvatar = (isConnected, avatar) => {
 };
 
 const getGames = async() => {
-  const url = 'https://api.sardflix.com/games';
+  const url = 'https://ejtxplatna.execute-api.us-east-2.amazonaws.com/prod/games';
   const response = await fetch(url);
   const json = await response.json();
   json.forEach(j => {
@@ -310,7 +310,7 @@ const toggleVote = async(id, userVote, voteNbEl, votesEl) => {
   updateVote(userVote, voteNbEl, votesEl);
   
   let body = {token, clip_id: id};
-  const url = 'https://api.sardflix.com/votes';
+  const url = 'https://ejtxplatna.execute-api.us-east-2.amazonaws.com/prod/votes';
   const response = await fetch(url, {method: 'post', body: JSON.stringify(body)});
   const json = await response.json();
   if(userVote.innerText === 'false' && json.has_voted === 1)
@@ -351,7 +351,7 @@ const getClips = async() => {
   let token = localStorage.getItem('sardflix-token');
   token = token ? '&token=' + token : '';
   
-  const url = 'https://api.sardflix.com/clips?wow=ok&page=' + page + clipIdStr + search + startDate + endDate + gameTagsStr + authorTagsStr + sortType + sortAsc + token;
+  const url = 'https://ejtxplatna.execute-api.us-east-2.amazonaws.com/prod/clips?wow=ok&page=' + page + clipIdStr + search + startDate + endDate + gameTagsStr + authorTagsStr + sortType + sortAsc + token;
   const response = await fetch(url);
   const json = await response.json();
   page = json.page;

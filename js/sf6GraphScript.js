@@ -347,7 +347,7 @@ const closeAllAutocomplete = () => {
 };
 
 const getMatches = async(season) => {
-  const response = await fetch('https://api.sardflix.com/sf6_matches?season=' + season);
+  const response = await fetch('https://ejtxplatna.execute-api.us-east-2.amazonaws.com/prod/sf6_matches?season=' + season);
   if(response.status !== 200) {
     document.getElementById('container').innerHTML = 'Error';
   } else {
